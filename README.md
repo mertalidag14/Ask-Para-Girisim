@@ -6,6 +6,8 @@ TypeScript + Zustand ile yazıldı; 3B ada haritası Three.js / react-three-fibe
 kalıcılığı backend'i henüz yapılmadı** (backend gelene kadar hiçbir veri tarayıcıda
 tutulmaz — `localStorage` ya da API çağrısı yoktur).
 
+Canlı demo: https://mertalidag14.github.io/Ask-Para-Girisim/
+
 ## Kurulum
 
 ```bash
@@ -77,6 +79,7 @@ ve `npm test` çalıştırır.
 
 - **Backend yok.** Kayıt, hesap, cüzdan, liderlik tablosu ve "arkadaşını getir"
   ödüllerinin kalıcılığı sunucu tarafında yazılmalı.
-- `index.html` içindeki `og:url` / `og:image` adresleri `ask-para-girisim.vercel.app`
-  varsayımıyla yazıldı; gerçek domain'e göre güncellenmeli.
+- Site `https://mertalidag14.github.io/Ask-Para-Girisim/` adresine göre ayarlandı
+  (`vite.config.ts` → `base`, `index.html` → `canonical` / `og:url` / `og:image`).
+  Kendi domain'ine taşırsan bu dört alanı ve `base`'i güncellemek gerekiyor.
 - 3B sahne tek `Canvas`'ta ~250 mesh çiziyor; düşük cihazlarda hâlâ ağır olabilir.

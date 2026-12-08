@@ -2,6 +2,9 @@ import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
+  // GitHub Pages proje sitesinin alt yolu; build'teki mutlak asset yollar
+  // ('/assets/...') bu prefix ile üretilir. Repoyu başka bir yere taşırsan burayı da değiştir.
+  base: '/Ask-Para-Girisim/',
   plugins: [react()],
   server: {
     port: 5173,
