@@ -1,0 +1,48 @@
+:root {
+  /* Core Obsidian Palette — calibrated directly from the APG medallion */
+  --bg-void: #050507;
+  --bg-obsidian: #0a0b0f;
+  --bg-surface: #12131a;
+  --bg-elevated: #181a23;
+  --bg-glass: rgba(16, 17, 24, 0.78);
+
+  /* Antique Burnished Gold */
+  --gold-bright: #f5d87e;
+  --gold-primary: #d4af37;
+  --gold-muted: #9e7b23;
+  --gold-subtle: rgba(212, 175, 55, 0.14);
+  --border-gold: rgba(212, 175, 55, 0.24);
+  --border-gold-strong: rgba(245, 216, 126, 0.48);
+
+  /* Royal Crimson / Ruby Heart */
+  --crimson-bright: #e0354b;
+  --crimson-primary: #b81d2e;
+  --crimson-deep: #6b0f1a;
+  --crimson-subtle: rgba(184, 29, 46, 0.16);
+
+  /* Platinum Wing & Typography */
+  --text-primary: #f1eee8;
+  --text-secondary: #b2b6c4;
+  --text-muted: #787e91;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+
+  /* Semantic Market Status */
+  --emerald: #26b87f;
+  --emerald-subtle: rgba(38, 184, 127, 0.14);
+  --amber: #e6a23c;
+  --amber-subtle: rgba(230, 162, 60, 0.14);
+
+  /* Typography */
+  --font-display: 'Cinzel', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing & Radius Scale */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-full: 9999px;
+
+  /* Transitions */
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}

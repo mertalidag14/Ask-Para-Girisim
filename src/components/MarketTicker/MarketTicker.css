@@ -1,0 +1,115 @@
+.ticker {
+  position: relative;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  height: 36px;
+  background: #060609;
+  border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  overflow: hidden;
+  /* anchor target for "Piyasaları Keşfet" — şerit dökümanın ilk elemanı, her zaman görünür */
+  scroll-margin-top: 88px;
+}
+
+/* CTA ile buraya gelindiğinde şeridi kısa bir altın parlamayla öne çıkar */
+.ticker--pulse {
+  animation: ticker-pulse 1.4s ease-out;
+}
+
+@keyframes ticker-pulse {
+  0%,
+  45% {
+    background: rgba(212, 175, 55, 0.22);
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0.55), 0 10px 34px rgba(212, 175, 55, 0.28);
+  }
+  100% {
+    background: #060609;
+    box-shadow: 0 0 0 1px rgba(212, 175, 55, 0), 0 10px 0 rgba(212, 175, 55, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ticker--pulse {
+    animation: none;
+    outline: 2px solid rgba(212, 175, 55, 0.6);
+    outline-offset: -2px;
+  }
+}
+
+.ticker__badge {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  height: 100%;
+  padding-inline: 1rem;
+  background: linear-gradient(90deg, rgba(184, 29, 46, 0.35), rgba(212, 175, 55, 0.16));
+  border-right: 1px solid var(--border-gold);
+  color: var(--gold-bright);
+  letter-spacing: 0.12em;
+  font-weight: 600;
+}
+
+.ticker__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--crimson-bright);
+  box-shadow: 0 0 8px var(--crimson-bright);
+}
+
+.ticker__viewport {
+  flex: 1;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 3%, #000 97%, transparent);
+}
+
+.ticker__track {
+  display: flex;
+  width: max-content;
+  animation: tickerScroll 34s linear infinite;
+}
+
+.ticker__track:hover {
+  animation-play-state: paused;
+}
+
+.ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-inline: 1.2rem;
+  border-right: 1px solid rgba(255, 255, 255, 0.06);
+  white-space: nowrap;
+}
+
+.ticker__symbol {
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.ticker__price {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.ticker__delta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-weight: 500;
+}
+
+.ticker__delta.is-up {
+  color: var(--emerald);
+}
+
+.ticker__delta.is-down {
+  color: var(--crimson-bright);
+}
+
+.ticker__delta.is-flat {
+  color: var(--text-muted, rgba(226, 219, 198, 0.55));
+}

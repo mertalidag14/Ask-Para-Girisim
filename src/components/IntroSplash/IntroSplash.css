@@ -1,0 +1,304 @@
+.intro-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 45%, #16110c 0%, #060608 62%, #030304 100%);
+  overflow: hidden;
+  transition: opacity 0.7s var(--ease-luxury), visibility 0.7s ease;
+}
+
+.intro-splash__canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.intro-splash__curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: #040406;
+  z-index: 0;
+  transition: transform 0.75s var(--ease-luxury);
+}
+
+.intro-splash__curtain--left {
+  left: 0;
+  border-right: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.intro-splash__curtain--right {
+  right: 0;
+  border-left: 1px solid rgba(212, 175, 55, 0.16);
+}
+
+.intro-splash--exit {
+  pointer-events: none;
+  opacity: 0;
+}
+
+.intro-splash--exit .intro-splash__curtain--left {
+  transform: translateX(-100%);
+}
+
+.intro-splash--exit .intro-splash__curtain--right {
+  transform: translateX(100%);
+}
+
+.intro-splash--exit .intro-splash__stage {
+  transform: scale(1.08);
+  opacity: 0;
+}
+
+.intro-splash__stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  transition: transform 0.65s var(--ease-luxury), opacity 0.55s ease;
+}
+
+.intro-splash__halo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 340px;
+  height: 340px;
+  transform: translate(-50%, -62%);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(212, 175, 55, 0.28) 0%,
+    rgba(184, 29, 46, 0.16) 42%,
+    transparent 72%
+  );
+  filter: blur(22px);
+  opacity: 0;
+  animation: introHaloIn 1.4s var(--ease-luxury) 0.15s forwards;
+}
+
+.intro-splash__ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.intro-splash__ring--outer {
+  width: 264px;
+  height: 264px;
+  margin-top: -190px;
+  margin-left: -132px;
+  border: 1px dashed rgba(212, 175, 55, 0.35);
+  animation: introSpin 24s linear infinite;
+}
+
+.intro-splash__ring--inner {
+  width: 236px;
+  height: 236px;
+  margin-top: -176px;
+  margin-left: -118px;
+  border: 1px solid rgba(184, 29, 46, 0.38);
+  animation: introSpinReverse 18s linear infinite;
+}
+
+.intro-splash__medallion-wrap {
+  position: relative;
+  width: 204px;
+  height: 204px;
+  border-radius: 50%;
+  padding: 5px;
+  background: linear-gradient(135deg, #fce599 0%, #9e7b23 48%, #d4af37 100%);
+  box-shadow:
+    0 0 50px rgba(212, 175, 55, 0.32),
+    0 0 90px rgba(184, 29, 46, 0.22);
+  overflow: hidden;
+  transform: scale(0.72) rotateY(-24deg);
+  opacity: 0;
+  animation: introCoinIn 1.05s var(--ease-luxury) 0.1s forwards;
+}
+
+.intro-splash__medallion {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.intro-splash__shimmer {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 245, 210, 0.55) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%);
+  animation: introShimmer 1.35s ease-in-out 0.85s forwards;
+}
+
+.intro-splash__copy {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.8s var(--ease-luxury), transform 0.8s var(--ease-luxury);
+}
+
+.intro-splash--reveal .intro-splash__copy,
+.intro-splash--exit .intro-splash__copy {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.intro-splash__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  color: var(--gold-bright);
+  margin-bottom: 0.7rem;
+}
+
+.intro-splash__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 5vw, 3.25rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  background: linear-gradient(180deg, #fff5d6 0%, #e1bd55 58%, #9e781d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.intro-splash__dot {
+  color: var(--crimson-bright);
+  -webkit-text-fill-color: var(--crimson-bright);
+  margin-inline: 0.15rem;
+}
+
+.intro-splash__sub {
+  margin-top: 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.2em;
+  color: var(--text-secondary);
+}
+
+.intro-splash__progress {
+  margin-top: 1.75rem;
+  width: 220px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.intro-splash__progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--crimson-bright), var(--gold-bright));
+  animation: introProgress 2.9s var(--ease-luxury) 0.15s forwards;
+}
+
+.intro-splash__skip {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1rem;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-gold);
+  background: rgba(12, 13, 18, 0.75);
+  backdrop-filter: blur(8px);
+  color: var(--gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.intro-splash__skip:hover {
+  background: var(--gold-subtle);
+  transform: translateY(-1px);
+}
+
+@keyframes introCoinIn {
+  to {
+    transform: scale(1) rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes introHaloIn {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes introShimmer {
+  to {
+    transform: translateX(130%);
+  }
+}
+
+@keyframes introSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes introSpinReverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes introProgress {
+  to {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .intro-splash__medallion-wrap {
+    width: 164px;
+    height: 164px;
+  }
+  .intro-splash__ring--outer {
+    width: 214px;
+    height: 214px;
+    margin-top: -176px;
+    margin-left: -107px;
+  }
+  .intro-splash__ring--inner {
+    width: 190px;
+    height: 190px;
+    margin-top: -164px;
+    margin-left: -95px;
+  }
+  .intro-splash__skip {
+    bottom: 1.25rem;
+    right: 1.25rem;
+  }
+}

@@ -1,0 +1,121 @@
+.dynamics__head {
+  margin-bottom: 2.25rem;
+}
+
+.dynamics__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.pillar-card {
+  padding: 2rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, #13141c 0%, #0d0e14 100%);
+  border: 1px solid var(--border-subtle);
+  transition: transform 0.25s var(--ease-luxury), border-color 0.25s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+}
+
+.pillar-card--crimson:hover {
+  border-color: rgba(224, 53, 75, 0.45);
+}
+
+.pillar-card--gold:hover {
+  border-color: var(--gold-primary);
+}
+
+.pillar-card--emerald:hover {
+  border-color: rgba(38, 184, 127, 0.45);
+}
+
+.pillar-card__icon {
+  width: 50px;
+  height: 50px;
+  border-radius: var(--radius-md);
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.pillar-card--crimson .pillar-card__icon {
+  background: var(--crimson-subtle);
+  color: var(--crimson-bright);
+}
+
+.pillar-card--gold .pillar-card__icon {
+  background: var(--gold-subtle);
+  color: var(--gold-bright);
+}
+
+.pillar-card--emerald .pillar-card__icon {
+  background: var(--emerald-subtle);
+  color: var(--emerald);
+}
+
+.pillar-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  color: var(--text-primary);
+  margin-bottom: 0.7rem;
+}
+
+.pillar-card p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  line-height: 1.68;
+}
+
+/* Final CTA Banner */
+.cta-banner {
+  margin-top: 3.5rem;
+  padding: 2.5rem;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 85% 50%, rgba(184, 29, 46, 0.22), transparent 55%),
+    linear-gradient(135deg, #15141b 0%, #0d0d12 100%);
+  border: 1px solid var(--border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.cta-banner__kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--gold-bright);
+}
+
+.cta-banner__copy h3 {
+  margin-top: 0.45rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  color: var(--text-primary);
+}
+
+.cta-banner__copy p {
+  margin-top: 0.5rem;
+  max-width: 580px;
+  color: var(--text-secondary);
+  font-size: 0.94rem;
+}
+
+.cta-banner__btn {
+  flex-shrink: 0;
+  padding: 0.95rem 1.75rem;
+}
+
+@media (max-width: 900px) {
+  .dynamics__grid {
+    grid-template-columns: 1fr;
+  }
+  .cta-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

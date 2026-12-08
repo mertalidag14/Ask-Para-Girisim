@@ -1,0 +1,217 @@
+/* ---------- 3D Island Map ---------- */
+.map-stage.is-3d {
+  background: radial-gradient(circle at 50% 40%, #0f1b2e 0%, #05070c 70%);
+  cursor: grab;
+}
+
+.map-stage.is-3d:active {
+  cursor: grabbing;
+}
+
+.map3d-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.map3d-canvas canvas {
+  display: block;
+  outline: none;
+}
+
+.map3d-vignette {
+  background: radial-gradient(circle at center, transparent 62%, rgba(5, 6, 9, 0.6) 100%);
+}
+
+/* Loading */
+.map3d-loading {
+  position: absolute;
+  inset: 0;
+  z-index: 9;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  background: rgba(5, 7, 12, 0.88);
+  color: var(--gold-bright);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+}
+
+.map3d-loading__spinner {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 2px solid rgba(212, 175, 55, 0.2);
+  border-top-color: var(--gold-bright);
+  animation: map3dSpin 0.9s linear infinite;
+}
+
+@keyframes map3dSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Live traffic panel */
+.map3d-traffic {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--radius-md);
+  background: rgba(8, 9, 14, 0.82);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-gold);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+  font-size: 0.72rem;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.map3d-traffic__head {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.12em;
+  color: var(--gold-bright);
+}
+
+.map3d-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #36e07a;
+  box-shadow: 0 0 0 0 rgba(54, 224, 122, 0.6);
+  animation: map3dLive 1.8s ease-out infinite;
+}
+
+@keyframes map3dLive {
+  0% {
+    box-shadow: 0 0 0 0 rgba(54, 224, 122, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 8px rgba(54, 224, 122, 0);
+  }
+}
+
+.map3d-traffic__row {
+  display: flex;
+  gap: 0.85rem;
+  font-family: var(--font-mono);
+  color: var(--text-primary);
+}
+
+.map3d-traffic__row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.map3d-traffic__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.map3d-traffic__status strong {
+  font-weight: 600;
+}
+
+.map3d-traffic__status.is-green strong {
+  color: #4ee08a;
+}
+
+.map3d-traffic__status.is-amber strong {
+  color: #f3b84b;
+}
+
+.map3d-traffic__status.is-red strong {
+  color: #ff6b7a;
+}
+
+/* Toolbar additions */
+.map-tool-btn.is-on {
+  background: var(--gold-subtle);
+  color: var(--gold-bright);
+}
+
+.map-tool-btn--mode {
+  padding-inline: 0.6rem;
+}
+
+/* 3D location labels (rendered via drei <Html>) */
+.pin3d {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+  background: rgba(8, 9, 13, 0.88);
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  user-select: none;
+}
+
+.pin3d:hover {
+  transform: translateY(-2px) scale(1.05);
+  border-color: var(--gold-bright);
+}
+
+.pin3d__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+}
+
+.pin3d.is-crimson {
+  border-color: rgba(224, 53, 75, 0.55);
+}
+
+.pin3d.is-crimson .pin3d__dot {
+  background: var(--crimson-bright);
+}
+
+.pin3d.is-selected {
+  background: var(--gold-primary);
+  border-color: var(--gold-bright);
+  color: #09090b;
+}
+
+.pin3d.is-selected .pin3d__dot {
+  background: #09090b;
+}
+
+.pin3d.is-crimson.is-selected {
+  background: var(--crimson-bright);
+  border-color: #ff9ba7;
+  color: #fff;
+}
+
+.pin3d.is-crimson.is-selected .pin3d__dot {
+  background: #fff;
+}
+
+@media (max-width: 640px) {
+  .map3d-traffic {
+    top: auto;
+    bottom: 4.2rem;
+  }
+  .map-tool-btn--mode span {
+    display: none;
+  }
+}
