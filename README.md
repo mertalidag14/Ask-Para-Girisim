@@ -44,17 +44,30 @@ src/
 
 3B harita `React.lazy` ile ayrı chunk olarak yüklenir; `three`, `@react-three/*` ve
 `three-stdlib` `vendor-three` / `vendor-r3f` adlı ayrı chunk'lara bölünür
-(aşağıdaki **Build** bölümüne bak).
+(aşağıdaki **Build ve Deploy** bölümüne bak).
 
-## Build
+## Build ve Deploy
 
 ```bash
 npm run build
 ```
 
-`dist/` klasörünü üretir. Statik bir host'a (Vercel, Netlify, Cloudflare Pages, S3…)
-olduğu gibi yüklenebilir. SPA olduğu için ** tüm yolları `index.html`'e düşüren
-bir rewrite gerekir** — Vercel için `vercel.json` depoda hazır, preview:
+`dist/` klasörünü üretir. Deploy **GitHub Pages** üzerinden otomatik:
+`.github/workflows/deploy.yml` her `main` push'unda build alıp `dist/`'i yayınlar.
+
+Canlı site: https://mertalidag14.github.io/Ask-Para-Girisim/
+
+Sayfa alt yolda (`/Ask-Para-Girisim/`) durduğu için `vite.config.ts` içindeki
+`base` değeri bu yolla birebir aynı olmalı — yoksa asset'ler 404 verir.
+Ayrıca 3B haritanın chunksız tek dosyaya düşmemesi için `manualChunks` ile
+`three` ve `@react-three/*` ayrı chunk'lara bölünür.
+
+Başka bir statik host'a (Vercel, Netlify, Cloudflare Pages) atmak istersen
+`dist/` olduğu gibi yüklenebilir; SPA olduğu için **tüm yolları `index.html`'e
+düşüren bir rewrite gerekir**. Vercel yedeği olarak `vercel.json` depoda hazır;
+o durumda `base`'i `/` yapman yeterli.
+
+Yerelde build çıktısını önizlemek için:
 
 ```bash
 npm run preview
